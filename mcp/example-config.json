@@ -1,0 +1,22 @@
+{
+  "mcpServers": {
+    "postgres-readonly": {
+      "command": "node",
+      "args": ["mcp/postgres-server/dist/index.js"],
+      "env": {
+        "DATABASE_URL": "${DATABASE_URL_READONLY}"
+      }
+    },
+    "project-docs": {
+      "command": "node",
+      "args": ["mcp/project-docs-server/dist/index.js"]
+    },
+    "github": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-github"],
+      "env": {
+        "GITHUB_PERSONAL_ACCESS_TOKEN": "${GITHUB_PERSONAL_ACCESS_TOKEN}"
+      }
+    }
+  }
+}
